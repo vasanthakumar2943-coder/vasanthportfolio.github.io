@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | Seenu</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+  <style>
+    
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: sans-serif;
+    }
+
+    body {
+      background-color: black;
+      color: aliceblue;
+      overflow-x: hidden;
+    }
+
+    /* ---------------- NAVBAR ---------------- */
+    .nb {
+      background-color: black;
+      height: 60px;
+      width: 100%;
+      color: aliceblue;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 30px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgb(31, 30, 30);
+    }
+
+    .icon h1 {
+      font-size: 1.5rem;
+      color: aliceblue;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo a {
+      text-decoration: none;
+     
+      border-radius: 20px;
+      padding: 6px 10px;
+      color: aliceblue;
+      transition: 0.3s;
+    }
+
+    .logo a:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 10px rgb(224, 217, 217);
+      background-color: white;
+      color: black;
+      border-radius: 20px;
+      padding: 6px 15px;
+    }
+
+    /* Hamburger menu icon */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      width: 25px;
+      height: 20px;
+      justify-content: space-between;   
+    }
+
+    .hamburger span {
+      display: block;
+      height: 3px;
+      width: 100%;
+      background-color: aliceblue;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translateY(8px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translateY(-8px);
+    }
+
+    /* ---------------- HOME SECTION ---------------- */
+    #home {
+      margin-top: 80px;
+      background-color: rgb(24, 24, 24);
+      padding: 60px 40px;
+      font-size: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+    }
+    .d{
+      float: right;
+    }
+
+    .dp {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 280px;
+      height: 280px;
+      margin: 0 auto;
+    }
+
+    .dp .bc img {
+      height: 250px;
+      width: 250px;
+      border-radius: 50%;
+      object-fit: cover ;
+      filter: drop-shadow(0 0 15px rgba(255, 123, 0, 0.8));
+    }
+
+    .dp .p img {
+      position: absolute;
+      left :50%;
+      height: 90%;
+      width: 90%;
+      border-radius: 50%;
+      object-fit: cover;
+      transform: translate(-50%, -50%);
+    }
+
+    .dt {
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+     
+    }
+
+    .dt h1,
+    .dt h3 {
+      margin: 10px;
+    }
+
+    button {
+      background-color: black;
+      color: aliceblue;
+      padding: 10px 15px;
+      margin: 10px;
+      border-radius: 15px;
+      border: 1px solid rgb(255, 255, 255);
+      transition: 0.3s;
+    }
+    .soc a{
+    display: inline-flex;
+    padding: 8px;
+    border: 2px solid black;
+    border-radius: 50%;
+    font-size: 20px ;
+    color:white;
+    margin: 7px ;
+    text-decoration: none ;
+    }
+
+    button:hover {
+      box-shadow: 0px 2px 8px rgb(224, 217, 217);
+      cursor: pointer;
+      color: #111;
+      border: 2px solid black;
+      background-color: white;
+    }
+    .soc a:hover{
+    background: white;
+    color: black;
+    box-shadow: 0 0 10px rgb(224, 217, 217);
+    text-decoration: none;
+    }
+
+/* ---------------- ABOUT SECTION ---------------- */
+
+  #about {
+    padding: 60px 20px;
+    
+    font-family: Arial, sans-serif;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: auto;
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: 34px;
+    margin-bottom: 40px;
+    font-weight: 700;
+    color: white;
+  }
+
+  /* About content layout */
+  .about-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  /* Text section */
+  .about-text {
+    flex: 1;
+    font-size: 16px;
+    line-height: 1.7;
+    color: white;
+  }
+
+  .about-text h3 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: white;
+  }
+
+  /* Image section */
+  .about-image {
+    flex: 1;
+    text-align: center;
+  }
+
+  .about-image img {
+    width: 100%;
+    max-width: 350px;
+    border-radius: 10px;
+    object-fit: cover;
+  }
+
+  /* Responsive for mobiles */
+  @media (max-width: 768px) {
+    .about-wrapper {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .about-image img {
+      max-width: 250px;
+    }
+  }
+
+
+    /* ------------- SKILLS SECTIONS ------------- */
+    #skills{
+       padding: 60px 40px;
+    }
+    
+    .hed {
+      text-align: center;
+      margin-top: 60px;
+    }
+
+    .cont {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 30px;
+      margin: 30px;
+    
+    }
+
+    .box {
+      border: 1px solid gray;
+      border-top: 5px solid white;
+      border-radius: 10px;
+      padding: 15px;
+      text-align: justify;
+      background-color: #111;
+      transition: 0.3s;
+    }
+
+    .box:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 10px white;
+    }
+
+    .box h3:hover {
+      text-decoration: underline 5px white;
+      cursor: pointer;
+    }
+    .simg{
+     width: 180px;
+    height: 180px;
+    display: block;     /* Makes image behave like a block */
+    margin: 0 auto;     /* Centers horizontally */
+    border-radius: 20px;
+    box-shadow: 0 0 5px gray;
+    }
+    .box ul {
+      margin-top: 10px;
+      padding-left: 20px;
+      text-align: left;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    .box ul li {
+      margin-bottom: 6px;
+      color: #e0e0e0;
+    }
+ /* -------------  JOURNY SECTIONS ------------- */
+    #education{
+       padding: 60px 40px;
+    }
+    .jg{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 25px;
+      justify-content: center;
+    }
+    .view-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 6px 14px;
+    font-size: 13px;
+    text-decoration: none;
+    border: 1px solid white;
+    color: white;
+    border-radius: 20px;
+    transition: 0.3s ease;
+  }
+
+  .view-btn:hover {
+    background: white;
+    color: black;
+    box-shadow: 0px 2px 8px rgb(224, 217, 217);
+  }
+
+
+
+ /* ===== SERVICES SECTION ===== */
+ 
+
+ /* Updated to 3-column layout to display 6 service cards */
+
+  #services{
+       padding: 60px 40px;
+    }
+ .services-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+ gap: 30px;
+ margin-top: 50px;
+ max-width: 1200px;
+ margin-left: auto;
+ margin-right: auto;
+ }
+
+ .service-card {
+ background: black;
+ padding: 30px;
+ border: 1px solid gray;
+ border-radius: 10px;
+ text-align: center;
+ transition: all 0.3s ease;
+ box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+ border-top: 4px solid white;
+ }
+
+ .service-card:hover {
+ transform: translateY(-10px);
+  box-shadow: 0px 2px 8px rgb(224, 217, 217);
+ }
+
+ .service-card i {
+ font-size: 3rem;
+ color: white;
+ margin-bottom: 20px;
+ }
+
+ .service-card h3 {
+ font-size: 1.3rem;
+ margin-bottom: 15px;
+ color: white;
+ }
+
+ .service-card p {
+ color: var(--text-light);
+ font-size: 0.95rem;
+ line-height: 1.6;
+ }
+
+  
+ /* ===== PROJECTS SECTION ===== */
+ #project {
+ padding: 60px 40px;
+ }
+
+ /* Changed to smaller cards - 4 columns */
+ .projects-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+ gap: 25px;
+ margin-top: 50px;
+ }
+
+ .project-card {
+ border-radius: 12px;
+ overflow: hidden;
+ box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+ transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+ border: 2px solid transparent;
+ position: relative;
+ }
+
+ .project-card:hover {
+ transform: translateY(-8px);
+ box-shadow: 0px 2px 8px rgb(224, 217, 217);
+ border-color: var(--accent-bright);
+ }
+
+ .project-image {
+ width: 100%;
+ height: 115px;
+ background: linear-gradient(135deg, #ff565659 0%, #6371bb 100%);
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ transition: all 0.4s ease;
+ position: relative;
+ overflow: hidden;
+ }
+
+ .project-image::before {
+ content: '';
+ position: absolute;
+ top: 0;
+ left: -100%;
+ width: 100%;
+ height: 100%;
+ background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+ transition: left 0.6s ease;
+ }
+
+ .project-card:hover .project-image {
+ background: linear-gradient(135deg, var(--accent-bright) 0%, #c72649 100%);
+ }
+
+ .project-card:hover .project-image::before {
+ left: 100%;
+ }
+
+ .project-info {
+ padding: 18px;
+ }
+
+ .project-info h3 {
+ font-size: 1.05rem;
+ margin-bottom: 8px;
+ color: var(--text);
+ font-weight: 700;
+ }
+
+ .project-info p {
+ color: var(--text-light);
+ font-size: 0.9rem;
+ margin-bottom: 12px;
+ line-height: 1.5;
+ }
+
+ .project-tags {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 6px;
+ }
+
+ .tag {
+ display: inline-block;
+ background: var(--light);
+ color: var(--accent);
+ padding: 4px 10px;
+ border-radius: 16px;
+ font-size: 0.75rem;
+ font-weight: 600;
+ border: 1px solid var(--accent);
+ transition: all 0.3s ease;
+ }
+
+ .project-card:hover .tag {
+ background: var(--accent);
+ color: white;
+ }
+
+  /************* CONTACT *************/
+#contact {
+  padding: 70px 0;
+  background: #111;
+  color: #fff;
+}
+
+.contact-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.contact-info h3 {
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.contact-item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 15px 0;
+  font-size: 15px;
+}
+
+.contact-item span {
+  font-size: 20px;
+}
+
+/* contact form */
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px;
+  background: #222;
+  border: 1px solid #444;
+  color: #fff;
+  
+  border-radius: 6px;
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+
+.contact-form button {
+  width: 100%;
+  padding: 12px;
+  background: var(--primary);
+  border: none;
+  color: #fff;
+  border: 1px solid white;
+  
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.contact-form button:hover {
+  background: black;
+  box-shadow: 0px 2px 8px rgb(224, 217, 217);
+  border: none;
+}
+
+/************* FOOTER *************/
+footer {
+  background: #000;
+  color: #fff;
+  text-align: center;
+  padding: 18px 0;
+  font-size: 14px;
+}
+  
+    /* ---------------- MEDIA QUERIES ---------------- */
+    
+    
+    /* Tablets */
+    @media (max-width: 992px) {
+      .cont {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .dp {
+        width: 220px;
+        height: 220px;
+      }
+      .dp .bc img {
+        height: 200px;
+        width: 200px;
+      }
+      .dp .p img{
+        width: 88%;
+        height: 88%;
+      }
+
+      .dt {
+        font-size: 18px;
+      }
+    }
+
+    /* Small Tablets */
+    @media (max-width: 768px) {
+      .cont {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      #home {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 20px;
+      }
+
+      .dp {
+        width: 200px;
+        height: 200px;
+      }
+      .dp .bc img {
+        height: 175px;
+        width: 175px;
+      }
+      .dp .p img {
+        width: 86%;
+        height: 86%;
+      }
+
+      .dt h1 {
+        font-size: 1.5rem;
+      }
+    }
+
+    /* Phones */
+    @media (max-width: 576px) {
+      .nb {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+
+      .logo {
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        background-color: rgba(0, 0, 0, 0.95);
+        text-align: center;
+        padding: 10px 0;
+        display: none;
+      }
+
+      .logo a {
+        display: block;
+        margin: 10px 0;
+      }
+
+      .logo.active {
+        display: flex;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .cont {
+        grid-template-columns: 1fr;
+      }
+
+      #home {
+        padding: 30px 10px;
+      }
+
+      .dp {
+        width: 160px;
+        height: 160px;
+      }
+      .dp .bc img {
+      filter: drop-shadow(0 0 10px rgba(255, 123, 0, 0.6));
+      }
+      .dp .bc img {
+        height: 137px;
+        width: 137px;
+      }
+        .dp .p img {
+         width: 84%;
+        height: 84%;
+        }
+
+      .dp .bc img,
+      .dp .p img {
+        border-radius: 50%;
+      }
+
+      .dt {
+        font-size: 14px;
+      }
+
+      .dt h1 {
+        font-size: 1.3rem;
+      }
+
+      button {
+        padding: 8px 12px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVIGATION BAR -->
+  <nav class="nb">
+    <div class="icon"><h1>Seenu</h1></div>
+
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <div class="logo" id="nav-menu">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">My Journey</a>
+      <a href="#services">Services</a>
+      <a href="#project">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HOME -->
+  <section id="home">
+    <div class="d">
+      <div class="dp">
+      <div class="bc">
+        <img src="../IMG/orange-solid-color-background.jpg" alt="background" />
+      </div>
+      <div class="p">
+        <img src="../IMG/kob.png" alt="kob"/>
+      </div>
+    </div>
+    </div>
+    
+    <div class="dt">
+      <h1>Hello...</h1>
+      <h3>I'm Seenu</h3>
+      <h1>Full-Stack Developer</h1>
+      <a href="../frontend/IMG/kob.png" download><button type="button">Get Project</button></a>
+      <button type="button">Resume</button>
+      <div class="soc">
+        <a href=""><i class="fa-brands fa-whatsapp"></i></a>
+        <a href=""><i class="fa-brands fa-linkedin"></i></a>
+        <a href=""><i class="fa-brands fa-github"></i></a>
+        <a href=""><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <h2 class="section-title">About Us</h2>
+
+    <div class="about-wrapper">
+      <div class="about-text">
+        <h3>Hi, I'm a Frontend Developer</h3>
+        <p>
+          I’m a Frontend Developer with 2 years 8 months of experience in designing and developing responsive, user-friendly websites. My core skills include HTML, CSS, Bootstrap, JavaScript and I have recently upskilled in JavaScript & React.js through a structured Frontend Development program at Login360 Institute.
+        </p>
+
+        <p>
+          I enjoy converting ideas into visually appealing interfaces and building web experiences that are smooth, fast and easy to navigate. I believe in writing clean, maintainable code and constantly improving my knowledge by learning modern tools and technologies.
+        </p>
+
+        <p>
+          I take every project as an opportunity to innovate, learn and deliver quality work that meets real-world requirements.
+        </p>
+      </div>
+
+      <div class="about-image">
+        <img src="/home/gopz/Pictures/33315_cropped.jpg" alt="About Image">
+      </div>
+    </div>
+  </div>
+</section>
+<br><br>
+
+
+  <!-- SKILLS -->
+  <section id="skills">
+  <div class="hed"><h2>SKILLS</h2></div>
+  <div class="cont">
+
+    <div class="box">
+      <h3>HTML</h3>
+      <br>
+      <img class="simg" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYk594AhSKw5Eb3iHkPHs_XmpCqaRVgu0mvg&s" alt="">
+      <ul>
+        <li>Semantic and structured layout building</li>
+        <li>SEO-friendly clean markup</li>
+        <li>Responsive page design</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>CSS</h3>
+      <br>
+      <img class="simg" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRA_l4bsHVcipzP-OZcdauxacMXuQjqSOiEPA&s" alt="">
+      <ul>
+        <li>Modern UI styling with Flexbox & Grid</li>
+        <li>Custom animations & transitions</li>
+        <li>Pixel-perfect responsive design</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>BOOTSTRAP</h3>
+      <br>
+      <img class="simg" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHhGETiCc_Hct6__P9a6iU9vs1DqRCDEiHNQ&s" alt="">
+      <ul>
+        <li>Mobile-first responsive UI layouts</li>
+        <li>Ready-to-use components</li>
+        <li>Custom class utilities</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>REACT</h3>
+      <br>
+      <img class="simg" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSa7ECW4xHgJyeIQexegqGhxgHGknkobmD0xA&s" alt="">
+      <ul>
+        <li>Reusable component-based development</li>
+        <li>Hooks for state management</li>
+        <li>REST API integration</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>PYTHON</h3>
+      <br>
+      <img class="simg" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1N0T5J0KTvMHIjtWt-wFzZWCaCScrYLpkeg&s" alt="">
+      <ul>
+        <li>Clean and scalable programming</li>
+        <li>Automation & backend scripting</li>
+        <li>Strong logical problem solving</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>SQL</h3>
+      <br>
+      <img class="simg" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGGT_pnMHJdps9fGjcDaFSqcfFxO2E7BQk4g&s" alt="">
+      <ul>
+        <li>Database table design & management</li>
+        <li>Efficient CRUD operations</li>
+        <li>Data retrieval & filtering</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>DJANGO</h3>
+      <br>
+      <img class="simg" src="https://e7.pngegg.com/pngimages/10/113/png-clipart-django-web-development-web-framework-python-software-framework-django-text-trademark-thumbnail.png" alt="">
+      
+      <ul>
+        <li>MVC structured backend development</li>
+        <li>User authentication & admin system</li>
+        <li>ORM based database handling</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+
+ <!-- My Journy -->
+<section id="education">
+  <div class="container">
+    <h2 class="section-title">My Journey</h2>
+
+    <div class="jg">
+
+      <!-- Education -->
+      <div class="box">
+        <h3>🎓 Education</h3>
+        <br>
+        <ul>
+          <li>
+            <strong>Master of Science in Information Technology</strong><br>
+            <small>University of Chennai, Pursuing <br>(2025 - Present)</small>
+          </li>
+          <li>
+            <strong>Bachelor's in Computer Application</strong><br>
+            <small>KRMMC, 2023 | 91.3%</small>
+          </li>
+          <li>
+            <strong>Higher Secondary (12th)</strong><br>
+            <small>KRM, 2020 | 58.16%</small>
+          </li>
+          <li>
+            <strong>Secondary School (10th)</strong><br>
+            <small>KRM, 2018 | 66.2%</small>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Institute Certificate -->
+      <div class="box">
+        <h3>📘 Institute Certificate</h3>
+        <br>
+        <ul>
+          <li>
+            <strong>Frontend Developer Course</strong><br>
+            <small>Login360 | 2025</small><br>
+            <a href="#" class="view-btn">View Certificate</a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <!-- SERVICES SECTION -->
+<section id="services">
+  <div class="container">
+    <h2 class="section-title">Services</h2>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <span class="icon">💻</span>
+        <h3>Frontend Web Development</h3>
+        <p>I create clean and fast user-focused frontends using HTML, CSS, JavaScript & frameworks.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="icon">📱</span>
+        <h3>Responsive Web Design</h3>
+        <p>I build fully responsive UI for all devices — smooth layouts, adaptive grid systems.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="icon">⚛️</span>
+        <h3>React Web App Development</h3>
+        <p>I develop single-page applications with proper routing and API integration.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="icon">🎨</span>
+        <h3>UI Design to Code</h3>
+        <p>Convert Figma / XD / UI mockups into pixel-perfect frontend interfaces.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="icon">⚡</span>
+        <h3>Static Website Development</h3>
+        <p>Fast-loading websites ideal for portfolios, businesses & branding.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="icon">🚀</span>
+        <h3>Dynamic SPA Development</h3>
+        <p>Dynamic React-powered applications without page reloads.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS SECTION -->
+<section id="project">
+  <div class="container">
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-image">🛍️</div>
+        <h3>E-Commerce</h3>
+        <p>Online store with payment integration</p>
+      </div>
+
+      <div class="project-card">
+        <div class="project-image">📱</div>
+        <h3>Mobile App</h3>
+        <p>Fitness tracking application</p>
+      </div>
+
+      <div class="project-card">
+        <div class="project-image">📰</div>
+        <h3>Blog Platform</h3>
+        <p>Content management system</p>
+      </div>
+
+      <div class="project-card">
+        <div class="project-image">📊</div>
+        <h3>Dashboard</h3>
+        <p>Real-time analytics</p>
+      </div>
+
+      <div class="project-card">
+        <div class="project-image">🎥</div>
+        <h3>Streaming App</h3>
+        <p>Video streaming platform</p>
+      </div>
+
+      <div class="project-card">
+        <div class="project-image">🛒</div>
+        <h3>Social Commerce</h3>
+        <p>Social shopping experience</p>
+      </div>
+
+      <div class="project-card">
+        <div class="project-image">🎯</div>
+        <h3>Design System</h3>
+        <p>Reusable UI component library</p>
+      </div>
+
+      <div class="project-card">
+        <div class="project-image">🔐</div>
+        <h3>Security App</h3>
+        <p>Authentication system</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title" style="color: #fff;">Contact Me</h2>
+
+    <div class="contact-container">
+
+      <div class="contact-info">
+        <h3>Let's Work Together</h3>
+        <p>Have a project in mind? Reach out and let's build something amazing.</p>
+
+        <div class="contact-item">
+          <span>✉️</span>
+          <p><strong>Email:</strong> vasanthakumar2943@gmail.com</p>
+        </div>
+
+        <div class="contact-item">
+          <span>📞</span>
+          <p><strong>Phone:</strong> 7449292910</p>
+        </div>
+
+        <div class="contact-item">
+          <span>📍</span>
+          <p><strong>Location:</strong> Arakkonam</p>
+        </div>
+      </div>
+
+      <form action="https://api.web3forms.com/submit" method="POST" class="contact-form">
+        <input type="hidden" name="access_key" value="a2cf7afd-b2c8-45c1-ac2b-8d085aedeece">
+
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <input type="text" name="subject" placeholder="Subject" required>
+        <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p>&copy; 2025 My Portfolio. All rights reserved.</p>
+    <p>Designed & Built with ❤️ by Me</p>
+  </div>
+</footer>
+
+
+  <!-- JS for Hamburger Menu -->
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navMenu.classList.toggle('active');
+    });
+
+   // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+    target.scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
+    });
+    }
+    });
+    });
+
+    // Active navigation link highlight
+    window.addEventListener('scroll', () => {
+    let current = '';
+    const sections = document.querySelectorAll('section');
+    
+    sections.forEach(section => {
+    const sectionTop = section.offsetTop;
+    const sectionHeight = section.clientHeight;
+    if (scrollY >= sectionTop - 200) {
+    current = section.getAttribute('id');
+    }
+    });
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+    link.classList.remove('active');
+    if (link.getAttribute('href').slice(1) === current) {
+    link.classList.add('active');
+    }
+    });
+    });
+
+
+ // Scroll animation - trigger when elements come into view
+ const observerOptions = {
+ threshold: 0.1,
+ rootMargin: '0px 0px -100px 0px'
+ };
+
+ const observer = new IntersectionObserver(function(entries) {
+ entries.forEach(entry => {
+ if (entry.isIntersecting) {
+ entry.target.classList.add('visible');
+ }
+ });
+ }, observerOptions);
+
+ document.querySelectorAll('.scroll-animate').forEach(element => {
+ observer.observe(element);
+ });
+
+ // Form submission
+ document.querySelector('form').addEventListener('submit', function(e) {
+ e.preventDefault();
+ alert('Thank you for your message! I will get back to you soon.');
+ this.reset();
+ });
+
+  </script>
+</body>
+</html>
